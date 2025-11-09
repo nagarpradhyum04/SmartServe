@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartServe AI - Test Page</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            margin: 10px 5px;
+            transition: transform 0.2s;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .button:active {
+            transform: translateY(0);
+        }
+
+        #results {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .status {
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-weight: 600;
+        }
+
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .stat-label {
+            font-size: 1em;
+            opacity: 0.9;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 4px solid rgba(0,0,0,0.1);
+            border-left-color: #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 SmartServe AI - Complete Test Suite</h1>
+
+        <!-- Section 1: AI Delivery Optimization -->
+        <div class="section">
+            <h2>🚗 Test 1: AI Delivery Optimization</h2>
+            <p>Tests the core AI model for partner selection and route optimization</p>
+            <button class="button" onclick="testAIDelivery()">🚀 Run AI Delivery Test</button>
+            <div id="ai-results"></div>
+        </div>
+
+        <!-- Section 2: Database Operations -->
+        <div class="section">
+            <h2>🗄️ Test 2: Database Operations</h2>
+            <p>Register donors, receivers, and partners in the database</p>
+            <div class="grid">
+                <button class="button" onclick="registerDonor()">📍 Register Donor</button>
+                <button class="button" onclick="addFood()">🍕 Add Food Item</button>
+                <button class="button" onclick="registerReceiver()">🎯 Register Receiver (NGO)</button>
+                <button class="button" onclick="registerPartner()">🚴 Register Partner</button>
+            </div>
+            <div id="db-results"></div>
+        </div>
+
+        <!-- Section 3: Smart Matching with Charges -->
+        <div class="section">
+            <h2>💰 Test 3: Smart Matching + Charges</h2>
+            <p>Match receivers with donors and calculate delivery charges</p>
+            <button class="button" onclick="matchWithCharges()">🔍 Find Nearest Donor + Calculate Charges</button>
+            <div id="match-results"></div>
+        </div>
+
+        <!-- Section 4: Create Order -->
+        <div class="section">
+            <h2>📦 Test 4: Create Complete Order</h2>
+            <p>Complete flow: Match → Optimize → Calculate → Create Order</p>
+            <button class="button" onclick="createOrder()">✅ Create Order (Full Flow)</button>
+            <div id="order-results"></div>
+        </div>
+
+        <!-- Section 5: Statistics -->
+        <div class="section">
+            <h2>📊 Test 5: Platform Statistics</h2>
+            <button class="button" onclick="getStats()">📈 Get Statistics</button>
+            <div id="stats-results"></div>
+        </div>
+
+        <!-- Section 6: Health Check -->
+        <div class="section">
+            <h2>🏥 System Health</h2>
+            <button class="button" onclick="healthCheck()">💚 Check Health</button>
+            <div id="health-results"></div>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Processing...</p>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5000';
+
+        // Helper function to show loading
+        function showLoading() {
+            document.getElementById('loading').style.display = 'block';
+        }
+
+        function hideLoading() {
+            document.getElementById('loading').style.display = 'none';
+        }
+
+        // Helper function to display results
+        function displayResult(elementId, title, data, isError = false) {
+            const element = document.getElementById(elementId);
+            const statusClass = isError ? 'error' : 'success';
+            element.innerHTML = `
+                <div class="status ${statusClass}">
+                    ${title}
+                </div>
+                <div id="results">${JSON.stringify(data, null, 2)}</div>
+            `;
+        }
+
+        // Test 1: AI Delivery Optimization
+        async function testAIDelivery() {
+            showLoading();
+            try {
+                const response = await fetch(`${API_BASE}/api/assign_delivery`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        partners: [
+                            {id: "P1", lat: 28.5355, lon: 77.3910, status: "available", name: "Partner A"},
+                            {id: "P2", lat: 28.4595, lon: 77.0266, status: "available", name: "Partner B"}
+                        ],
+                        pickups: [
+                            {id: "pickup1", lat: 28.6129, lon: 77.2295},
+                            {id: "pickup2", lat: 28.7041, lon: 77.1025}
+                        ],
+                        drop: {lat: 28.6139, lon: 77.2090}
+                    })
+                });
+
+                const result = await response.json();
+                displayResult('ai-results', '✅ AI Model Test Successful!', result);
+            } catch (error) {
+                displayResult('ai-results', '❌ AI Model Test Failed', {error: error.message}, true);
+            }
+            hideLoading();
+        }
+
+        // Test 2: Register Donor
+        async function registerDonor() {
+            showLoading();
+            try {
+                const response = await fetch(`${API_BASE}/api/donors/register`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        id: "donor_test_" + Date.now(),
+                        name: "Test Restaurant",
+                        type: "restaurant",
+                        email: "test@restaurant.com",
+                        phone: "9876543210",
+                        address: "123 Test Street",
+                        latitude: 28.6129,
+                        longitude: 77.2295
+                    })
+                });
+
+                const result = await response.json();
+                displayResult('db-results', '✅ Donor Registered!', result);
+            } catch (error) {
+                displayResult('db-results', '❌ Registration Failed', {error: error.message}, true);
+            }
+            hideLoading();
+        }
+
+        // Add Food
+        async function addFood() {
+            showLoading();
+            try {
+                const response = await fetch(`${API_BASE}/api/food/add`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        donor_id: "donor_test_" + (Date.now() - 1000), // Use recently created donor
+                        food_type: "Italian",
+                        quantity: 50,
+                        unit: "servings",
+                        description: "Leftover pizza and pasta"
+                    })
+                });
+
+                const result = await response.json();
+                displayResult('db-results', '✅ Food Added!', result);
+            } catch (error) {
+                displayResult('db-results', '❌ Failed to Add Food', {error: error.message}, true);
+            }
+            hideLoading();
+        }
+
+        // Register Receiver
+        async function registerReceiver() {
+            showLoading();
+            try {
+                const response = await fetch(`${API_BASE}/api/receivers/register`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        id: "receiver_test_" + Date.now(),
+                        name: "Hope Foundation NGO",
+                        type: "ngo",
+                        email: "hope@ngo.org",
+                        phone: "9876543211",
+                        address: "456 NGO Street",
+                        latitude: 28.6139,
+                        longitude: 77.2090,
+                        preferred_radius: 10
+                    })
+                });
+
+                const result = await response.json();
+                displayResult('db-results', '✅ Receiver Registered!', result);
+            } catch (error) {
+                displayResult('db-results', '❌ Registration Failed', {error: error.message}, true);
+            }
+            hideLoading();
+        }
+
+        // Register Partner
+        async function registerPartner() {
+            showLoading();
+            try {
+                const response = await fetch(`${API_BASE}/api/partners/register`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        id: "partner_test_" + Date.now(),
+                        name: "Test Driver",
+                        email: "driver@test.com",
+                        phone: "9876543212",
+                        vehicle_type: "bike",
+                        latitude: 28.6100,
+                        longitude: 77.2200
+                    })
+                });
+
+                const result = await response.json();
+                displayResult('db-results', '✅ Partner Registered!', result);
+            } catch (error) {
+                displayResult('db-results', '❌ Registration Failed', {error: error.message}, true);
+            }
+            hideLoading();
+        }
+
+        // Test 3: Match with Charges
+        async function matchWithCharges() {
+            showLoading();
+            try {
+                // Get the latest receiver ID
+                const receiverId = "receiver_test_" + Date.now();
+                
+                const response = await fetch(`${API_BASE}/api/match_with_charges`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        receiver_id: receiverId,
+                        delivery_hour: 19
+                    })
+                });
+
+                const result = await response.json();
+                displayResult('match-results', result.success ? '✅ Matching Successful!' : '⚠️ No Matches Found', result);
+            } catch (error) {
+                displayResult('match-results', '❌ Matching Failed', {error: error.message}, true);
+            }
+            hideLoading();
+        }
+
+        // Test 4: Create Order
+        async function createOrder() {
+            alert('First run: Register Donor → Add Food → Register Receiver → Register Partner, then try this!');
+        }
+
+        // Test 5: Get Statistics
+        async function getStats() {
+            showLoading();
+            try {
+                const response = await fetch(`${API_BASE}/api/stats`);
+                const result = await response.json();
+                
+                if (result.success) {
+                    const stats = result.statistics;
+                    document.getElementById('stats-results').innerHTML = `
+                        <div class="status success">✅ Statistics Retrieved!</div>
+                        <div class="grid">
+                            <div class="stat-card">
+                                <div class="stat-value">${stats.total_orders || 0}</div>
+                                <div class="stat-label">Total Orders</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">${stats.completed_deliveries || 0}</div>
+                                <div class="stat-label">Completed</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">${stats.total_donors || 0}</div>
+                                <div class="stat-label">Donors</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">${stats.total_receivers || 0}</div>
+                                <div class="stat-label">Receivers</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">${stats.total_servings || 0}</div>
+                                <div class="stat-label">Servings</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">₹${stats.total_revenue || 0}</div>
+                                <div class="stat-label">Revenue</div>
+                            </div>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                displayResult('stats-results', '❌ Failed to Get Stats', {error: error.message}, true);
+            }
+            hideLoading();
+        }
+
+        // Health Check
+        async function healthCheck() {
+            showLoading();
+            try {
+                const response = await fetch(`${API_BASE}/api/health`);
+                const result = await response.json();
+                displayResult('health-results', '✅ System Healthy!', result);
+            } catch (error) {
+                displayResult('health-results', '❌ System Unhealthy', {error: error.message}, true);
+            }
+            hideLoading();
+        }
+
+        // Auto-run health check on load
+        window.onload = function() {
+            healthCheck();
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Delivery Optimizer with Maps - SmartServe</title>
+    <link rel="stylesheet" href="/static/css/delivery_maps.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1>🗺️ SmartServe AI - Interactive Map Delivery</h1>
+            <p>Click on the map to add locations, then optimize your delivery route!</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="layout">
+            <!-- Left Panel: Map and Controls -->
+            <div class="map-panel">
+                <!-- Mode Selector -->
+                <div class="mode-selector">
+                    <button id="mode-partner" class="mode-btn active" onclick="setMode('partner')">
+                        📍 Add Partner
+                    </button>
+                    <button id="mode-pickup" class="mode-btn" onclick="setMode('pickup')">
+                        🏪 Add Pickup
+                    </button>
+                    <button id="mode-drop" class="mode-btn" onclick="setMode('drop')">
+                        🎯 Set Drop
+                    </button>
+                </div>
+
+                <!-- Map Container -->
+                <div id="map"></div>
+
+                <!-- Map Instructions -->
+                <div class="map-instructions">
+                    <p id="instruction-text">Click on the map to add a delivery partner location</p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn-demo" onclick="loadDemoLocations()">
+                        📝 Load Demo Data
+                    </button>
+                    <button class="btn-clear" onclick="clearAll()">
+                        🗑️ Clear All
+                    </button>
+                    <button class="btn-optimize" onclick="optimizeDelivery()">
+                        🚀 Optimize Delivery
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Panel: Lists and Results -->
+            <div class="info-panel">
+                <!-- Partners List -->
+                <div class="info-section">
+                    <h3>📍 Delivery Partners</h3>
+                    <div id="partners-list" class="location-list">
+                        <p class="empty-message">Click on map to add partners</p>
+                    </div>
+                </div>
+
+                <!-- Pickups List -->
+                <div class="info-section">
+                    <h3>🏪 Pickup Locations</h3>
+                    <div id="pickups-list" class="location-list">
+                        <p class="empty-message">Click on map to add pickups</p>
+                    </div>
+                </div>
+
+                <!-- Drop Location -->
+                <div class="info-section">
+                    <h3>🎯 Drop Location</h3>
+                    <div id="drop-info" class="location-list">
+                        <p class="empty-message">Click on map to set drop location</p>
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <div id="results-section" class="info-section" style="display: none;">
+                    <h3>📊 Optimization Results</h3>
+                    
+                    <div class="result-card">
+                        <div class="result-label">Assigned Partner:</div>
+                        <div class="result-value" id="result-partner">-</div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-label">Optimized Route:</div>
+                        <div class="result-value route-text" id="result-route">-</div>
+                    </div>
+
+                    <div class="metrics">
+                        <div class="metric">
+                            <div class="metric-value" id="result-distance">-</div>
+                            <div class="metric-label">Total Distance (km)</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value" id="result-time">-</div>
+                            <div class="metric-label">ETA (minutes)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" style="display: none;">
+        <div class="loading-spinner"></div>
+        <p>Optimizing route...</p>
+    </div>
+
+    <!-- Replace YOUR_API_KEY_HERE with your actual Google Maps API key -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBzMInblw62jEs3Akt1NsqlLW0XNt-WDkE&callback=initMap&libraries=places" async defer></script>
+    <script src="/static/js/delivery_maps.js"></script>
+</body>
+</html>
